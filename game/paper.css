@@ -2940,7 +2940,7 @@ body[data-look="paper"] #intro .device-tip {
 
 /* The article button: Frontier red, under Walkthrough and Restart. On a desktop the header keeps
    its height and the two rows share it, so the scoreboard and board stay where they were. On a
-   phone the button takes its own slim row under the title. */
+   phone and tablet it is a short pill on the same row, before Walkthrough and Restart. */
 body[data-look="paper"] .header-buttons {
   display: flex;
   gap: 6px;
@@ -2962,7 +2962,7 @@ body[data-look="paper"] .header-cta {
   text-decoration: none;
   white-space: nowrap;
 }
-body[data-look="paper"] .header-cta span {
+body[data-look="paper"] .header-cta .cta-arrow {
   transition: transform 0.15s;
 }
 @media (hover: hover) {
@@ -2970,7 +2970,7 @@ body[data-look="paper"] .header-cta span {
     border-color: #6f1322;
     background: #7a1526;
   }
-  body[data-look="paper"] .header-cta:hover span {
+  body[data-look="paper"] .header-cta:hover .cta-arrow {
     transform: translateX(2px);
   }
 }
@@ -2988,22 +2988,48 @@ body[data-look="paper"] .header-cta span {
   }
 }
 @media (max-width: 999px) {
-  body[data-look="paper"] > header {
-    flex-wrap: wrap;
-    height: auto;
-    row-gap: 4px;
-    padding-bottom: 6px;
-  }
   body[data-look="paper"] .header-actions {
-    display: contents;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
   body[data-look="paper"] .header-buttons {
     gap: 4px;
-    margin-left: auto;
   }
   body[data-look="paper"] .header-cta {
-    justify-content: center;
-    width: 100%;
+    flex: none;
+    order: -1;
     height: 28px;
+    padding: 0 11px;
+    border-radius: 14px;
+  }
+  body[data-look="paper"] .header-cta .cta-lead {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  /* Between the title and the three icon buttons there is room for two short lines */
+  body[data-look="paper"] .header-actions {
+    gap: 4px;
+  }
+  body[data-look="paper"] .header-cta {
+    height: 32px;
+    padding: 0 4px;
+    border-radius: 12px;
+    font-size: 10px;
+    line-height: 11px;
+    text-align: center;
+    white-space: normal;
+  }
+  body[data-look="paper"] .header-cta .cta-label {
+    width: min-content;
+  }
+  body[data-look="paper"] .header-cta .cta-arrow {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  body[data-look="paper"] > header {
+    gap: 6px;
   }
 }

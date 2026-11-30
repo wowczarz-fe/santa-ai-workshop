@@ -36,3 +36,5 @@ Show the end-screen article link and point it at the Frontier Economics home pag
 (`https://www.frontier-economics.com/uk/en/home/`) until the article has its own address. The
 user chose a visible link to the home page over a hidden one. Replace the address in
 `game/index.html` when the article is published.
+
+ADR 0029 replaces the placeholder with the published article.

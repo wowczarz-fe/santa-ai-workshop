@@ -2974,20 +2974,94 @@ body[data-look="paper"] .header-cta .cta-arrow {
     transform: translateX(2px);
   }
 }
-@media (min-width: 1000px) {
-  body[data-look="paper"] .header-actions {
-    display: grid;
-    justify-items: end;
-    row-gap: 3px;
-    margin-block: -5px;
+/* On a desktop the article button sits at the right end of the scoreboard row instead, so the
+   header keeps its single row of full-size buttons. Only one of the two links shows at a time. */
+body[data-look="paper"] .dash-cta {
+  display: none;
+}
+@media (min-width: 1200px) {
+  body[data-look="paper"] .header-cta {
+    display: none;
   }
-  body[data-look="paper"] .header-actions button {
-    min-height: 24px;
-    height: 24px;
-    padding-block: 0;
+  /* The tiles keep one width, so the row does not jump when a decision cue appears */
+  body[data-look="paper"] .dashboard .goals {
+    flex-grow: 0;
+  }
+  body[data-look="paper"] .dashboard .case-cue {
+    flex-shrink: 0;
+  }
+  body[data-look="paper"] .dashboard .dash-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    margin-left: auto;
+    padding: 10px 18px;
+    border: 1px solid #971b2f;
+    border-radius: 6px;
+    background: #971b2f;
+    color: #fff;
+    font: bold 14px/17px var(--font-body);
+    text-align: center;
+    text-decoration: none;
+  }
+  body[data-look="paper"] .dashboard .dash-cta .cta-line {
+    display: inline;
+    color: inherit;
+    font-size: inherit;
+    white-space: nowrap;
+  }
+  body[data-look="paper"] .dashboard .dash-cta .cta-arrow {
+    display: inline-block;
+    color: inherit;
+    font-size: inherit;
+    transition: transform 0.15s;
+  }
+  body[data-look="paper"] .dashboard .dash-cta:focus-visible {
+    outline: 3px solid #f6d98a;
+    outline-offset: 2px;
   }
 }
-@media (max-width: 999px) {
+@media (min-width: 1200px) and (max-width: 1439px) {
+  /* Short of room, the decision cue puts its title on a second line instead of cutting it off */
+  body[data-look="paper"] .dashboard .case-cue {
+    display: inline-grid;
+    grid-template-columns: auto auto auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    font-size: 13px;
+    line-height: 16px;
+  }
+  body[data-look="paper"] .dashboard .case-cue .cue-icon {
+    grid-row: 1 / 3;
+  }
+  body[data-look="paper"] .dashboard .case-cue .cue-verb {
+    grid-column: 2;
+  }
+  body[data-look="paper"] .dashboard .case-cue .cue-name {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  body[data-look="paper"] .dashboard .case-cue .cue-name:not(:empty)::before {
+    content: none;
+  }
+  body[data-look="paper"] .dashboard .case-cue .cue-count {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+}
+@media (min-width: 1200px) and (hover: hover) {
+  body[data-look="paper"] .dashboard .dash-cta:hover {
+    border-color: #6f1322;
+    background: #7a1526;
+  }
+  body[data-look="paper"] .dashboard .dash-cta:hover .cta-arrow {
+    transform: translateX(2px);
+  }
+}
+@media (max-width: 1199px) {
   body[data-look="paper"] .header-actions {
     display: flex;
     align-items: center;

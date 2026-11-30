@@ -2937,3 +2937,73 @@ body[data-look="paper"] #intro .device-tip {
   line-height: 14px;
   color: var(--muted);
 }
+
+/* The article button: Frontier red, under Walkthrough and Restart. On a desktop the header keeps
+   its height and the two rows share it, so the scoreboard and board stay where they were. On a
+   phone the button takes its own slim row under the title. */
+body[data-look="paper"] .header-buttons {
+  display: flex;
+  gap: 6px;
+}
+body[data-look="paper"] .header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid #971b2f;
+  border-radius: 5px;
+  background: #971b2f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body[data-look="paper"] .header-cta span {
+  transition: transform 0.15s;
+}
+@media (hover: hover) {
+  body[data-look="paper"] .header-cta:hover {
+    border-color: #6f1322;
+    background: #7a1526;
+  }
+  body[data-look="paper"] .header-cta:hover span {
+    transform: translateX(2px);
+  }
+}
+@media (min-width: 1000px) {
+  body[data-look="paper"] .header-actions {
+    display: grid;
+    justify-items: end;
+    row-gap: 3px;
+    margin-block: -5px;
+  }
+  body[data-look="paper"] .header-actions button {
+    min-height: 24px;
+    height: 24px;
+    padding-block: 0;
+  }
+}
+@media (max-width: 999px) {
+  body[data-look="paper"] > header {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 4px;
+    padding-bottom: 6px;
+  }
+  body[data-look="paper"] .header-actions {
+    display: contents;
+  }
+  body[data-look="paper"] .header-buttons {
+    gap: 4px;
+    margin-left: auto;
+  }
+  body[data-look="paper"] .header-cta {
+    justify-content: center;
+    width: 100%;
+    height: 28px;
+  }
+}
